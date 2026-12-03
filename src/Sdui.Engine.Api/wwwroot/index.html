@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server-Driven UI Engine — .NET 10 / SwiftUI / Jetpack Compose</title>
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </div>
+      <span class="brand-name">SDUI Mobile Engine</span>
+      <span class="brand-tag">.NET 10 • SwiftUI • Compose</span>
+    </div>
+
+    <div class="topbar-links">
+      <a href="/swagger" target="_blank" class="nav-pill">Swagger / OpenAPI</a>
+      <a href="https://github.com/EmreSlgr" target="_blank" class="nav-pill">GitHub @EmreSlgr</a>
+    </div>
+  </header>
+
+  <!-- 3-Column Interactive Studio -->
+  <main class="studio-grid">
+
+    <!-- LEFT COLUMN: Client Context & Live Editor -->
+    <section>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">İstemci Bağlamı (Client Headers)</span>
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label class="field-label" for="screen-select">Hedef Ekran (Screen Key)</label>
+            <select id="screen-select" class="select"></select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Platform (X-Platform)</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn platform-btn active" data-platform="ios">iOS (SwiftUI)</button>
+              <button type="button" class="seg-btn platform-btn" data-platform="android">Android (Compose)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="version-select">
+              Uygulama Sürümü (X-App-Version)
+              <span class="field-hint">SemVer Koruması</span>
+            </label>
+            <select id="version-select" class="select input-mono">
+              <option value="2.1.0">v2.1.0 (Güncel Sürüm)</option>
+              <option value="2.0.0" selected>v2.0.0 (Tam Destek)</option>
+              <option value="1.5.0">v1.5.0 (Eski Sürüm — Fallback Test)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="device-id-input">
+              Cihaz Kimliği (X-Device-Id)
+              <span class="field-hint">A/B Hash Havuzu</span>
+            </label>
+            <div class="btn-row">
+              <input id="device-id-input" type="text" class="input input-mono" value="iphone-emre-001">
+              <button id="btn-random-device" type="button" class="btn btn-secondary btn-xs" title="Yeni A/B grubu dene">Değiştir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Schema Publisher (Zero App Store Wait) -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Canlı Şema Yayıncısı (OTA)</span>
+          <button id="btn-reset-schema" type="button" class="btn btn-secondary btn-xs">Sıfırla</button>
+        </div>
+        <div id="live-banner-editor" class="panel-body">
+          <div class="field">
+            <label class="field-label" for="edit-banner-title">Banner Başlığı</label>
+            <input id="edit-banner-title" type="text" class="input">
+          </div>
+          <div class="field">
+            <label class="field-label" for="edit-banner-subtitle">Alt Açıklama</label>
+            <textarea id="edit-banner-subtitle" class="textarea" rows="2"></textarea>
+          </div>
+          <div class="btn-row">
+            <div class="field" style="flex: 2;">
+              <label class="field-label" for="edit-banner-cta">Buton Metni</label>
+              <input id="edit-banner-cta" type="text" class="input">
+            </div>
+            <div class="field" style="flex: 1;">
+              <label class="field-label" for="edit-banner-rollout">Rollout %</label>
+              <input id="edit-banner-rollout" type="number" min="0" max="100" class="input input-mono">
+            </div>
+          </div>
+          <button id="btn-publish-banner" type="button" class="btn btn-primary" style="width: 100%;">
+            Canlı Yayınla (Mağaza Onaysız)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: Live Device Frame Simulator -->
+    <section class="simulator-column">
+      <div id="device-frame" class="device-frame ios">
+        <div class="device-statusbar">
+          <span>09:41</span>
+          <div id="device-notch" class="dynamic-island"></div>
+          <span>5G</span>
+        </div>
+
+        <div class="mobile-nav-header">
+          <span id="mobile-screen-title" class="mobile-screen-title">Ana Ekran</span>
+          <span id="mobile-rev-pill" class="mobile-rev-pill">IOS v2.0.0 • r1</span>
+        </div>
+
+        <div id="mobile-canvas" class="mobile-scroll-canvas"></div>
+
+        <div class="device-home-bar">
+          <div class="home-pill"></div>
+        </div>
+      </div>
+
+      <div id="deeplink-console" class="deeplink-console">
+        Hazır: Simülatördeki bir karta veya butona tıklayarak Deep Link yönlendirmesini test edin.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Wire Contract, ETag & Resolution Diagnostics -->
+    <section>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">HTTP Wire & ETag Önbellekleme</span>
+          <button id="btn-test-etag" type="button" class="btn btn-secondary btn-xs">If-None-Match (304 Testi)</button>
+        </div>
+        <div class="panel-body">
+          <div class="http-meta-grid">
+            <div class="http-box">
+              <div class="http-box-lbl">Yanıt Durumu</div>
+              <div id="http-status-val" class="http-box-val">-</div>
+            </div>
+            <div class="http-box">
+              <div class="http-box-lbl">Payload Boyutu</div>
+              <div id="http-size-val" class="http-box-val">-</div>
+            </div>
+            <div class="http-box">
+              <div class="http-box-lbl">ETag İmzası</div>
+              <div id="http-etag-val" class="http-box-val">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Motor Karar Günlüğü (Engine Diagnostics)</span>
+        </div>
+        <div class="panel-body">
+          <div id="diagnostics-container" class="diag-list"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">İstemciye Dönen Sıkıştırılmış JSON Sözleşmesi</span>
+        </div>
+        <div class="panel-body">
+          <pre id="json-wire-viewer" class="json-viewer"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/studio.js"></script>
+</body>
+</html>

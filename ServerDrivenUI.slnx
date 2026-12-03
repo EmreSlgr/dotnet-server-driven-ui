@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sdui.Engine.Api/Sdui.Engine.Api.csproj" />
+    <Project Path="src/Sdui.Engine.Core/Sdui.Engine.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sdui.Engine.Tests/Sdui.Engine.Tests.csproj" />
+  </Folder>
+</Solution>
